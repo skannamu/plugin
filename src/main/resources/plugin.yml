@@ -1,6 +1,5 @@
-name: ${plugin_name}
-version: ${version}
-main: dev.erudites.template.TemplatePlugin
-authors: ["Me"]
-website: https://erudites.dev
-api-version: ${api_version}
+name: BloodPressure
+version: 0.1.0
+main: com.skannamu.BloodPressurePlugin
+api-version: '1.21'
+authors: ["skannamu"]
