@@ -15,7 +15,7 @@ public final class AbilityRegistry {
             new EnumMap<>(AbilityType.class);
 
     private static TimeStopAbility timeStop;
-    private static TrapAbility trap; // ✅ 지뢰 능력 추가
+    private static TrapAbility trap; // 지뢰 능력 추가
 
     public static void registerAll(Plugin plugin) {
 

@@ -50,7 +50,7 @@ public class TimeStopAbility implements AbilityExecutor {
             );
         }
 
-        // ⏱ 타임스톱 해제
+        // 타임스톱 해제
         Bukkit.getScheduler().runTaskLater(
                 plugin,
                 frozenPlayers::clear,
