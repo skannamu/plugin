@@ -29,7 +29,7 @@ public class AbilityUseListener implements Listener {
 
         AbilityType type = AbilityType.valueOf(typeName);
 
-        // 🔴 기본 아이템 사용 자체를 차단
+        // 기본 아이템 사용 자체를 차단 -> 이래야 준커스텀아이템으로 제작가능
         e.setCancelled(true);
 
         AbilityExecutor executor = AbilityRegistry.get(type);

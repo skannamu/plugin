@@ -14,7 +14,6 @@ public class AutoGiveAbilityListener implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         PlayerInventory inv = event.getPlayer().getInventory();
 
-        // 테스트용: 접속 시 능력 아이템 자동 지급
         inv.addItem(
                 AbilityItemFactory.create(
                         Material.WHITE_WOOL,
@@ -43,9 +42,16 @@ public class AutoGiveAbilityListener implements Listener {
                 AbilityItemFactory.create(
                         Material.MILK_BUCKET,
                         AbilityType.DEBUFF_NULL,
-                        3 // 3회 면역
+                        3
                 )
         );
 
+        inv.addItem(
+                AbilityItemFactory.create(
+                        Material.ORANGE_DYE,
+                        AbilityType.TRAP,
+                        1
+                )
+        );
     }
 }

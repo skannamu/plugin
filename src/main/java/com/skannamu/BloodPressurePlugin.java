@@ -25,5 +25,9 @@ public class BloodPressurePlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(
                 new AutoGiveAbilityListener(), this
         );
+        Bukkit.getPluginManager().registerEvents(
+                new TrapListener(), this
+        );
+
     }
 }

@@ -27,7 +27,6 @@ public class WoolAbility implements AbilityExecutor {
         long now = System.currentTimeMillis();
         UUID uuid = p.getUniqueId();
 
-        // ⛔ 쿨타임 체크
         if (cooldowns.containsKey(uuid)) {
             long last = cooldowns.get(uuid);
             long remain = (COOLDOWN_MS - (now - last)) / 1000;
@@ -39,10 +38,8 @@ public class WoolAbility implements AbilityExecutor {
             }
         }
 
-        // ✅ 쿨타임 등록
         cooldowns.put(uuid, now);
 
-        // 📢 서버 전체 알림
         Bukkit.broadcastMessage(ChatColor.YELLOW +
                 p.getName() + "가 양털뿌리기를 사용했습니다!!");
 

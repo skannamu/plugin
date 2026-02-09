@@ -16,16 +16,13 @@ public final class AbilityItemFactory {
 
         if (meta == null) return item;
 
-        // ✅ 아이템 이름 = 능력명
         meta.setDisplayName("§a" + type.display());
 
-        // ✅ 툴팁
         meta.setLore(List.of(
                 "§7능력 아이템",
                 "§f우클릭하여 사용"
         ));
-
-        // ✅ 능력 식별용 PDC (아주 잘함)
+//능력식별용 PDC
         meta.getPersistentDataContainer().set(
                 AbilityKeys.ABILITY,
                 PersistentDataType.STRING,

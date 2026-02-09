@@ -2,11 +2,12 @@ package com.skannamu.registry;
 
 import com.skannamu.ability.*;
 import com.skannamu.common.AbilityType;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
-import java.util.*;
+import java.util.EnumMap;
+import java.util.Map;
 
 public final class AbilityRegistry {
 
@@ -14,12 +15,19 @@ public final class AbilityRegistry {
             new EnumMap<>(AbilityType.class);
 
     private static TimeStopAbility timeStop;
+    private static TrapAbility trap; // ✅ 지뢰 능력 추가
 
     public static void registerAll(Plugin plugin) {
+
         MAP.put(AbilityType.WOOL, new WoolAbility(plugin));
+
         timeStop = new TimeStopAbility(plugin);
         MAP.put(AbilityType.TIMESTOP, timeStop);
+
         MAP.put(AbilityType.DEBUFF_NULL, new DebuffNullAbility());
+
+        trap = new TrapAbility(plugin);
+        MAP.put(AbilityType.TRAP, trap);
     }
 
     public static void execute(
@@ -33,11 +41,16 @@ public final class AbilityRegistry {
         }
     }
 
+
     public static TimeStopAbility timeStop() {
         return timeStop;
     }
+
+    public static TrapAbility trap() {
+        return trap;
+    }
+
     public static AbilityExecutor get(AbilityType type) {
         return MAP.get(type);
     }
-
 }
