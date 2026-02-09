@@ -15,7 +15,7 @@ public final class AbilityRegistry {
             new EnumMap<>(AbilityType.class);
 
     private static TimeStopAbility timeStop;
-    private static TrapAbility trap; // 지뢰 능력 추가
+    private static TrapAbility trap;
 
     public static void registerAll(Plugin plugin) {
 
@@ -28,6 +28,8 @@ public final class AbilityRegistry {
 
         trap = new TrapAbility(plugin);
         MAP.put(AbilityType.TRAP, trap);
+
+        MAP.put(AbilityType.LOOK_DOWN, new LookDownAbility(plugin));
     }
 
     public static void execute(
@@ -40,7 +42,6 @@ public final class AbilityRegistry {
             ability.execute(player, item);
         }
     }
-
 
     public static TimeStopAbility timeStop() {
         return timeStop;
